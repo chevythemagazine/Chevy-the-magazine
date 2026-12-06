@@ -16,12 +16,12 @@ const files = [
 // 1. CHOOSE WHICH FONTS TO SWAP
 // ==========================================
 // Title/Logo font (currently 'Danfo')
-const OLD_TITLE_FONT = 'Lyzero DEMO';
-const NEW_TITLE_FONT = 'Danfo'; // Change to your new title font name
+const OLD_TITLE_FONT = 'Danfo';
+const NEW_TITLE_FONT = 'Barrio'; // Change to your new title font name
 
 // Body/Navigation font (currently 'Inter')
 const OLD_BODY_FONT = 'Inter';
-const NEW_BODY_FONT = 'Inter';  // Change to your new body font name
+const NEW_BODY_FONT = 'Instrument Serif';  // Change to your new body font name
 
 // ==========================================
 // 2. OPTIONAL: IF USING A DOWNLOADED FONT FILE IN YOUR FOLDER

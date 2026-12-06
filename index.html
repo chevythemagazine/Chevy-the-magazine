@@ -7,14 +7,15 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Danfo&family=Inter:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barrio&family=Instrument+Serif&display=swap" rel="stylesheet">
   <style>
     @font-face { font-family: 'Kabisat Demo-ItalicTall'; src: url('Kabisat Demo-ItalicTall.ttf'); }
     @font-face { font-family: 'Lyzero'; src: url('Lyzero DEMO.ttf'); }
-    @font-face { font-family: 'Danfo'; src: url('Lyzero DEMO.ttf'); }
+    @font-face { font-family: 'Barrio'; src: url('Lyzero DEMO.ttf'); }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Instrument Serif', sans-serif;
       font-weight: 400;
       min-height: 100vh;
       display: flex;
@@ -22,43 +23,153 @@
       background-color: #fffefe;
       color: #1f1b19;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* Top Header: CHEVY, THE MAGAZINE */
     .top-header {
-      padding: 26px 20px 20px 20px;
+      padding: 28px 20px 22px 20px;
       text-align: center;
       border-bottom: 1.5px solid #1f1b19;
     }
     .header-title {
-      font-family: 'Danfo', serif;
-      font-size: 64px;
+      font-family: 'Barrio', serif;
+      font-size: 66px;
       font-weight: 400;
       line-height: 1;
+      letter-spacing: 0.01em;
       color: #1f1b19;
       text-decoration: none;
       text-transform: uppercase;
       cursor: pointer;
     }
 
-    /* Italic Categories Bar with Floating Vertical Dividers */
-    .categories-nav {
+    /* TikTok-Style Scrollable Issues Showcase */
+    .issues-showcase {
       border-bottom: 1.5px solid #1f1b19;
-      padding: 14px 20px;
+      padding: 34px 0 30px 0;
+      background-color: #fffefe;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .issues-carousel-track {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      /* Side padding allows the first and last image to snap dead-center */
+      padding: 10px calc(50% - 122px) 24px calc(50% - 122px);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      user-select: none;
+    }
+    .issues-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .issue-slide {
+      flex: 0 0 244px;
+      aspect-ratio: 3 / 4.15;
+      scroll-snap-align: center;
+      opacity: 0.55;
+      transform: scale(0.95);
+      transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      background-color: #fffefe;
+      box-shadow: 0 5px 14px rgba(31, 27, 25, 0.05);
+      overflow: hidden;
+    }
+    .issue-slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: 0 10px 24px rgba(31, 27, 25, 0.12);
+    }
+
+    .issue-slide-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Minimal placeholder style when testing without image files */
+    .issue-placeholder {
+      width: 100%;
+      height: 100%;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      font-family: 'Instrument Serif', sans-serif;
+      font-size: 12px;
+      color: #1f1b19;
+      background-color: #f5f5f5;
+    }
+
+    /* Static Issue Title & Links (edit text directly in HTML for future issues) */
+    .issue-meta-wrap {
+      padding: 0 20px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .issue-heading {
+      display: inline-block;
+      font-family: 'Instrument Serif', sans-serif;
+      font-size: 27px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: #1f1b19;
+      padding: 0 10px 3px 10px;
+      border-bottom: 2px solid #1f1b19;
+      margin-bottom: 18px;
+    }
+    .issue-actions {
       display: flex;
       justify-content: center;
       align-items: center;
       flex-wrap: wrap;
+      gap: 14px 36px;
+    }
+    .issue-action-link {
+      font-family: 'Instrument Serif', sans-serif;
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #1f1b19;
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+    .issue-action-link:hover {
+      border-bottom-color: #1f1b19;
+    }
+
+    /* Categories Bar */
+    .categories-nav {
+      border-bottom: 1.5px solid #1f1b19;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 0;
     }
     .cat-link {
-      font-family: 'Inter', sans-serif;
-      font-size: 21px;
+      font-family: 'Instrument Serif', sans-serif;
+      font-size: 20px;
       font-style: italic;
       font-weight: 400;
       text-transform: uppercase;
       color: #1f1b19;
       text-decoration: none;
-      padding: 2px 24px;
+      padding: 2px 26px;
       border-right: 1.5px solid #1f1b19;
       cursor: pointer;
     }
@@ -69,24 +180,23 @@
     .main-content {
       flex-grow: 1;
       width: 100%;
-      max-width: 1080px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 22px 30px;
+      padding: 28px 30px 44px 30px;
     }
 
-    /* 3-Column Newspaper Grid */
+    /* 4-Column Newspaper Grid */
     .articles-grid {
       display: grid;
-      grid-template-columns: repeat(3, 320px);
+      grid-template-columns: repeat(4, 1fr);
       justify-content: start;
-      grid-auto-rows: 210px;
+      grid-auto-rows: minmax(210px, auto);
       grid-auto-flow: dense;
     }
 
     .article-card {
-      padding: 14px 22px;
+      padding: 16px 22px;
       border-right: 1.5px solid #1f1b19;
-      border-bottom: 1.5px solid #1f1b19;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -94,21 +204,19 @@
       background-color: #fffefe;
       overflow: hidden;
       grid-row: span 2;
+      transition: background-color 0.15s ease;
+    }
+    .article-card:hover {
+      background-color: #fffefe;
     }
 
-    .articles-grid > .article-card:nth-child(3n+1) {
-      border-left: 1.5px solid #1f1b19;
-    }
-
-    .articles-grid > .article-card:last-child,
-    .articles-grid > .article-card:nth-last-child(-n+3) {
-      border-bottom: none;
+    .articles-grid > .article-card:nth-child(4n) {
+      border-right: none;
     }
 
     .card-1tile {
       grid-row: span 1 !important;
       justify-content: center;
-      border-bottom: 1.5px solid #1f1b19 !important;
     }
     .card-2tile {
       grid-row: span 2 !important;
@@ -117,48 +225,49 @@
     .card-image {
       order: 1;
       width: 100%;
-      height: 220px;
+      height: 210px;
       object-fit: cover;
       display: block;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .card-category {
       order: 2;
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
+      font-family: 'Instrument Serif', sans-serif;
+      font-size: 13px;
       font-style: italic;
       font-weight: 400;
       text-transform: uppercase;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
       text-align: left;
+      letter-spacing: 0.03em;
     }
     .card-author {
       order: 3;
       display: block;
-      font-family: 'Inter', sans-serif;
-      font-size: 20px;
+      font-family: 'Instrument Serif', sans-serif;
+      font-size: 18px;
       font-style: normal;
       font-weight: 400;
       color: #1f1b19;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       text-align: left;
     }
     .card-title {
       order: 4;
-      font-family: 'Danfo', serif;
-      font-size: 34px;
+      font-family: 'Barrio', serif;
+      font-size: 32px;
       font-weight: 400;
-      line-height: 1.02;
+      line-height: 1.04;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       text-align: left;
       overflow-wrap: break-word;
     }
     .card-snippet {
       order: 5;
-      font-size: 18px;
+      font-size: 16.5px;
       font-style: normal;
-      line-height: 1.35;
+      line-height: 1.4;
       color: #1f1b19;
       text-align: left;
       overflow-wrap: break-word;
@@ -171,43 +280,43 @@
       padding: 12px 0 30px 0;
     }
     .detail-category {
-      font-family: 'Inter', sans-serif;
-      font-size: 24px;
+      font-family: 'Instrument Serif', sans-serif;
+      font-size: 22px;
       font-style: italic;
       font-weight: 400;
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       text-align: left;
     }
     .detail-title {
-      font-family: 'Danfo', serif;
+      font-family: 'Barrio', serif;
       font-size: 56px;
       font-weight: 400;
       text-transform: uppercase;
       text-align: center;
       line-height: 1.05;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .detail-author {
       font-size: 18px;
       font-style: italic;
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
     .detail-image {
       display: block;
       width: 100%;
-      max-width: 440px;
-      max-height: 360px;
+      max-width: 460px;
+      max-height: 380px;
       object-fit: cover;
       margin: 20px auto 32px auto;
     }
     .detail-body {
-      font-size: 22px;
+      font-size: 21px;
       font-style: normal;
-      line-height: 1.6;
+      line-height: 1.65;
       text-align: left;
-      max-width: 960px;
+      max-width: 900px;
       margin: 0 auto;
       overflow-wrap: break-word;
     }
@@ -218,13 +327,13 @@
       padding: 60px 20px;
     }
     .empty-title {
-      font-family: 'Danfo', serif;
+      font-family: 'Barrio', serif;
       font-size: 42px;
       font-weight: 400;
       margin-bottom: 8px;
     }
     .empty-smiley {
-      font-family: 'Danfo', serif;
+      font-family: 'Barrio', serif;
       font-size: 52px;
       font-weight: 400;
     }
@@ -232,15 +341,15 @@
     /* Footer */
     .site-footer {
       border-top: 1.5px solid #1f1b19;
-      padding: 28px 40px 36px 40px;
+      padding: 30px 40px 38px 40px;
       margin-top: auto;
       background-color: #fffefe;
     }
     .footer-inner {
-      max-width: 1100px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: flex-start;
       gap: 110px;
       flex-wrap: wrap;
@@ -251,30 +360,31 @@
       align-items: flex-end;
       text-decoration: none;
       color: #1f1b19;
+      align-self: center;
     }
     .footer-logo-sub {
-      font-family: 'Danfo', serif;
+      font-family: 'Barrio', serif;
       font-size: 21px;
       line-height: 1;
       margin-bottom: -5px;
     }
     .footer-logo-main {
-      font-family: 'Danfo', serif;
+      font-family: 'Barrio', serif;
       font-size: 68px;
       line-height: 0.9;
     }
     .footer-links-title {
-      font-family: 'Inter', sans-serif;
-      font-size: 24px;
+      font-family: 'Instrument Serif', sans-serif;
+      font-size: 23px;
       font-style: italic;
       font-weight: 400;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .footer-links-grid {
       display: grid;
       grid-template-columns: auto auto;
-      column-gap: 80px;
+      column-gap: 72px;
       row-gap: 10px;
     }
     .footer-links-col {
@@ -284,7 +394,7 @@
     }
     .footer-links-grid a,
     .footer-links-col a {
-      font-size: 19px;
+      font-size: 18px;
       font-style: normal;
       text-transform: uppercase;
       color: #1f1b19;
@@ -293,14 +403,29 @@
     .footer-links-grid a:hover,
     .footer-links-col a:hover { text-decoration: underline; }
 
-    @media (max-width: 1040px) {
+    @media (max-width: 1100px) {
+      .articles-grid { grid-template-columns: repeat(3, 1fr); }
+      .articles-grid > .article-card:nth-child(4n) { border-right: 1.5px solid #1f1b19; }
+      .articles-grid > .article-card:nth-child(3n) { border-right: none; }
+    }
+    @media (max-width: 840px) {
       .articles-grid { grid-template-columns: repeat(2, 1fr); }
+      .articles-grid > .article-card:nth-child(3n) { border-right: 1.5px solid #1f1b19; }
+      .articles-grid > .article-card:nth-child(2n) { border-right: none; }
+      .issue-slide { flex: 0 0 210px; }
+      .issues-carousel-track { padding: 10px calc(50% - 105px) 22px calc(50% - 105px); gap: 22px; }
     }
     @media (max-width: 650px) {
-      .header-title { font-size: 34px; }
-      .cat-link { font-size: 15px; padding: 4px 10px; }
+      .header-title { font-size: 36px; }
+      .issues-showcase { padding: 24px 0 22px 0; }
+      .issue-slide { flex: 0 0 176px; }
+      .issues-carousel-track { padding: 8px calc(50% - 88px) 20px calc(50% - 88px); gap: 16px; }
+      .issue-heading { font-size: 22px; }
+      .issue-actions { flex-direction: column; gap: 10px; }
+      .issue-action-link { font-size: 15px; }
+      .cat-link { font-size: 15px; padding: 4px 12px; }
       .articles-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
-      .article-card { grid-row: span 1 !important; }
+      .article-card { grid-row: span 1 !important; border-right: none !important; }
       .footer-inner { gap: 36px; }
       .footer-links-grid { grid-template-columns: 1fr; row-gap: 8px; }
       .detail-title { font-size: 38px; }
@@ -312,6 +437,34 @@
   <header class="top-header">
     <a href="index.html" class="header-title" onclick="filterArticles('all'); return false;">CHEVY, THE MAGAZINE</a>
   </header>
+
+  <section id="issues-showcase" class="issues-showcase">
+    <div id="issues-carousel-track" class="issues-carousel-track">
+      <!-- ISSUES_START -->
+
+      <div class="issue-slide" onclick="centerIssueSlide(this)">
+        <div class="issue-placeholder">poster 1</div>
+      </div>
+      <div class="issue-slide is-cover is-active" onclick="centerIssueSlide(this)">
+        <div class="issue-placeholder">ISSUE 01 cover</div>
+      </div>
+      <div class="issue-slide" onclick="centerIssueSlide(this)">
+        <div class="issue-placeholder">poster 2</div>
+      </div>
+    
+      <!-- ISSUES_END -->
+    </div>
+
+    <!-- Edit your current issue title and links right here whenever a new issue drops -->
+    <div class="issue-meta-wrap">
+      <h2 class="issue-heading">ISSUE 01 ‘le Collage’</h2>
+      <div class="issue-actions">
+        <a href="page6.html" class="issue-action-link">BUY ‘LE COLLAGE’ PRINTED</a>
+        <a href="page6.html" class="issue-action-link">READ ‘LE COLLAGE’ ONLINE</a>
+        <a href="page7.html" class="issue-action-link">SUBMIT FOR ISSUE 01</a>
+      </div>
+    </div>
+  </section>
 
   <nav id="top-categories-nav" class="categories-nav">
     <a href="#fashion" class="cat-link" onclick="filterArticles('fashion'); return false;">FASHION</a>
@@ -335,32 +488,24 @@
             <h2 class="card-title">Borsch</h2>
             <p class="card-snippet">To support the author, please transfer the channel to T....................</p>
           </div>
-        </article>
-        
-        <article class="article-card card-2tile" data-category="entertainment" onclick="openArticle('Swift%27s%20classmate%20claims%20to%20be%20%22more%20talented%20than%20her%22', 'Entertainment', 'Courtney%20Dotdotdot', 'Arielle.jpg', 'Taylor%20Swift%27s%20classmate%20Arielle%20Peppers%20joined%20today%27s%20%22TMZ%20Live%22%20to%20discuss%20the%20scandalous%20%223%20pairs%20of%20Uggs%22%20Vanity%20Fair%20article.%20%22I%27m%20equally%20as%20talented%2C%22%20Peppers%20says%20in%20the%20very%20first%20seconds%20of%20the%20video.%3Cbr%3E%3Cbr%3E%22I%20think%20it%20was%20fair%2C%22%20she%20says%20when%20the%20interviewer%20asks%20her%2C%20%22Do%20you%20think%20the%20Vanity%20Fair%20article%20did%20her%20(Swift)%20dirty%3F%22%20Peppers%20then%20continues%2C%20%22It%27s%20about%2C%27Don%27t%20forget%20where%20you%20came%20from%27%E2%80%94you%27re%20not%20from%20Nashville.%22%3Cbr%3E%3Cbr%3EEven%20though%20the%20viral%20video%20is%20distributed%20as%20Arielle%27s%20commentary%20on%20Vanity%20Fair%27s%20article%2C%20she%20mostly%20talks%20about%20being%20equal%E2%80%94and%20even%20superior%E2%80%94to%20Taylor.%20%22She%27s%20got%20a%20lucky%20hand...%20But%20I%27ve%20got%20a%20blessed%20hand%2C%22%20Peppers%20says%20in%20response%20to%20a%20final%20question.%3Cbr%3E%3Cbr%3EWatch%20Arielle%20Peppers%27%20responses%20and%20read%20the%20whole%20article%20on%20TMZ%20Live%3A%20https%3A%2F%2Fwww.tmz.com%2F2026%2F11%2F24%2Ftaylor-swift-classmate-says-singer-got-lucky-with-career')">
-          <div class="card-text">
-            <div class="card-category">Entertainment</div>
-            <div class="card-author">Courtney Dotdotdot</div>
-            <h2 class="card-title">Swift's classmate claims to be "more talented than her"</h2>
-            <p class="card-snippet">Taylor Swift's classmate Arielle Peppers joined today's....................</p>
-          </div>
-          <img src="Arielle.jpg" alt="Swift's classmate claims to be 'more talented than her'" class="card-image">
+          
         </article>
         
         <article class="article-card card-2tile" data-category="art-photo" onclick="openArticle('The%20suddenness%20of%20Time', 'Art%5CPhoto', 'P%27udell', 'Time.png', 'To%20support%20the%20author%2C%20please%20transfer%20the%20channel%20to%20Telegram%3A%20https%3A%2F%2Ft.me%2Fpudelli.%3Cbr%3EI%27m%20a%20teenager%20from%20Ukraine.%20I%27m%20an%20aspiring%20creator%20who%20wants%20to%20share%20my%20ideas%20with%20the%20masses.%20%3Cbr%3EThis%20painting%20depicts%20a%20classic%20Slavic%20grandmother%20in%20a%20signature%20red%20beret.%20This%20painting%20embodies%20the%20problem%20of%20rapid%2C%20premature%20old%20age%20for%20many%20people%20and%20the%20general%20fear%20of%20aging.%20Although%20in%20this%20fear%2C%20one%20can%20find%20beauty.')">
-          <img src="Time.png" alt="The suddenness of Time" class="card-image">
+          
           <div class="card-text">
             <div class="card-category">Art\Photo</div>
             <div class="card-author">P'udell</div>
             <h2 class="card-title">The suddenness of Time</h2>
             <p class="card-snippet">To support the author, please transfer the channel to T....................</p>
           </div>
+          <img src="Time.png" alt="The suddenness of Time" class="card-image">
         </article>
         
-        <!-- ARTICLES_END -->
+<!-- ARTICLES_END -->
       </div>
 
-      <div id="empty-state" class="empty-state" style="display: block;">
+      <div id="empty-state" class="empty-state" style="display: none;">
         <h2 class="empty-title">No Articles Yet</h2>
         <div class="empty-smiley">:(</div>
       </div>
@@ -399,8 +544,67 @@
   <script>
     let currentCategory = 'all';
 
+    // TikTok-style Carousel Logic: Updates active (100% opacity) vs side (55% opacity) slides
+    function updateActiveCarouselSlide() {
+      const track = document.getElementById('issues-carousel-track');
+      if (!track) return;
+      const slides = track.querySelectorAll('.issue-slide');
+      if (!slides.length) return;
+
+      const trackRect = track.getBoundingClientRect();
+      const trackCenter = trackRect.left + trackRect.width / 2;
+
+      let closestSlide = slides[0];
+      let minDistance = Infinity;
+
+      slides.forEach(slide => {
+        const rect = slide.getBoundingClientRect();
+        const slideCenter = rect.left + rect.width / 2;
+        const distance = Math.abs(trackCenter - slideCenter);
+        if (distance < minDistance) {
+          minDistance = distance;
+          closestSlide = slide;
+        }
+      });
+
+      slides.forEach(slide => {
+        slide.classList.toggle('is-active', slide === closestSlide);
+      });
+    }
+
+    function centerIssueSlide(slideEl, smooth = true) {
+      const track = document.getElementById('issues-carousel-track');
+      if (!track || !slideEl) return;
+      const targetScrollLeft = slideEl.offsetLeft - (track.clientWidth / 2) + (slideEl.clientWidth / 2);
+      track.scrollTo({
+        left: targetScrollLeft,
+        behavior: smooth ? 'smooth' : 'auto'
+      });
+    }
+
+    function initIssuesCarousel() {
+      const track = document.getElementById('issues-carousel-track');
+      if (!track) return;
+
+      track.addEventListener('scroll', () => {
+        window.requestAnimationFrame(updateActiveCarouselSlide);
+      }, { passive: true });
+
+      // Automatically center the image named with "cover" or "main" on load
+      const coverSlide = track.querySelector('.issue-slide.is-cover') ||
+                         track.querySelectorAll('.issue-slide')[Math.floor(track.querySelectorAll('.issue-slide').length / 2)];
+      if (coverSlide) {
+        setTimeout(() => {
+          centerIssueSlide(coverSlide, false);
+          updateActiveCarouselSlide();
+        }, 30);
+      }
+    }
+
     function filterArticles(targetCategory, pushHistory = true) {
       currentCategory = targetCategory.toLowerCase();
+      const issuesSection = document.getElementById('issues-showcase');
+      if (issuesSection) issuesSection.style.display = 'block';
       document.getElementById('top-categories-nav').style.display = 'flex';
       document.getElementById('detail-view').style.display = 'none';
       document.getElementById('feed-view').style.display = 'block';
@@ -432,6 +636,8 @@
     }
 
     function openArticle(title, category, author, image, body) {
+      const issuesSection = document.getElementById('issues-showcase');
+      if (issuesSection) issuesSection.style.display = 'none';
       document.getElementById('top-categories-nav').style.display = 'none';
       document.getElementById('feed-view').style.display = 'none';
 
@@ -459,6 +665,7 @@
     });
 
     window.addEventListener('DOMContentLoaded', () => {
+      initIssuesCarousel();
       const hash = window.location.hash.replace('#', '').toLowerCase();
       if (['all', 'fashion', 'entertaiment', 'entertainment', 'entartaiment', 'art', 'books', 'book', 'news', 'culture'].includes(hash)) {
         filterArticles(hash, false);
@@ -469,3 +676,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
