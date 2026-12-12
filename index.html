@@ -52,17 +52,22 @@
     }
 
     .issues-carousel-track {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 32px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
-      /* Side padding allows the first and last image to snap dead-center */
-      padding: 10px calc(50% - 122px) 24px calc(50% - 122px);
+      /* Extra vertical padding prevents overflow-x from clipping slide shadows */
+      padding: 24px calc(50% - 122px) 38px calc(50% - 122px);
       scrollbar-width: none;
       -ms-overflow-style: none;
       user-select: none;
+      cursor: grab;
+    }
+    .issues-carousel-track:active {
+      cursor: grabbing;
     }
     .issues-carousel-track::-webkit-scrollbar {
       display: none;
@@ -78,13 +83,13 @@
       cursor: pointer;
       position: relative;
       background-color: #fffefe;
-      box-shadow: 0 5px 14px rgba(31, 27, 25, 0.05);
+      box-shadow: 0 8px 20px rgba(31, 27, 25, 0.14);
       overflow: hidden;
     }
     .issue-slide.is-active {
       opacity: 1;
       transform: scale(1);
-      box-shadow: 0 10px 24px rgba(31, 27, 25, 0.12);
+      box-shadow: 0 14px 32px rgba(31, 27, 25, 0.28);
     }
 
     .issue-slide-img {
@@ -441,15 +446,12 @@
       <!-- ISSUES_START -->
 
       <div class="issue-slide" onclick="centerIssueSlide(this)">
-        <div class="issue-placeholder">poster 1</div>
+        <img src="issues/poster1.png" alt="poster1" class="issue-slide-img">
       </div>
       <div class="issue-slide is-cover is-active" onclick="centerIssueSlide(this)">
-        <div class="issue-placeholder">ISSUE 01 cover</div>
+        <img src="issues/main.png" alt="Issue Cover" class="issue-slide-img">
       </div>
-      <div class="issue-slide" onclick="centerIssueSlide(this)">
-        <div class="issue-placeholder">poster 2</div>
-      </div>
-    
+
       <!-- ISSUES_END -->
     </div>
 
@@ -570,7 +572,13 @@
       });
     }
 
+    let carouselDragged = false;
+
     function centerIssueSlide(slideEl, smooth = true) {
+      if (carouselDragged) {
+        carouselDragged = false;
+        return;
+      }
       const track = document.getElementById('issues-carousel-track');
       if (!track || !slideEl) return;
       const targetScrollLeft = slideEl.offsetLeft - (track.clientWidth / 2) + (slideEl.clientWidth / 2);
@@ -587,6 +595,42 @@
       track.addEventListener('scroll', () => {
         window.requestAnimationFrame(updateActiveCarouselSlide);
       }, { passive: true });
+
+      // Allow mouse-wheel vertical scroll to scroll the carousel horizontally
+      track.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          track.scrollBy({ left: e.deltaY, behavior: 'smooth' });
+        }
+      }, { passive: false });
+
+      // Allow click-and-drag scrolling with a mouse
+      let isDown = false;
+      let startX = 0;
+      let scrollStart = 0;
+
+      track.addEventListener('mousedown', (e) => {
+        isDown = true;
+        carouselDragged = false;
+        startX = e.pageX;
+        scrollStart = track.scrollLeft;
+        track.style.scrollSnapType = 'none';
+        track.style.scrollBehavior = 'auto';
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        const dx = e.pageX - startX;
+        if (Math.abs(dx) > 4) carouselDragged = true;
+        track.scrollLeft = scrollStart - dx;
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!isDown) return;
+        isDown = false;
+        track.style.scrollSnapType = 'x mandatory';
+        track.style.scrollBehavior = 'smooth';
+      });
 
       // Automatically center the image named with "cover" or "main" on load
       const coverSlide = track.querySelector('.issue-slide.is-cover') ||
