@@ -8,6 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Condiment&family=Inter&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Bonbon&family=Condiment&family=Love+Ya+Like+A+Sister&display=swap" rel="stylesheet">
   <style>
     @font-face { font-family: 'Condiment'; src: url('Lyzero DEMO.ttf'); }
 
@@ -69,6 +72,9 @@
     .issues-carousel-track:active {
       cursor: grabbing;
     }
+    .issues-carousel-track:active {
+      cursor: grabbing;
+    }
     .issues-carousel-track::-webkit-scrollbar {
       display: none;
     }
@@ -122,9 +128,9 @@
     }
     .issue-heading {
       display: inline-block;
-      font-family: 'Inter', sans-serif;
-      font-size: 27px;
-      font-weight: 400;
+      font-family: 'Bonbon', cursive;
+      font-size: 30px;
+      font-weight: 500;
       letter-spacing: 0.01em;
       color: #1f1b19;
       padding: 0 10px 3px 10px;
@@ -247,7 +253,7 @@
     .card-author {
       order: 3;
       display: block;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Bonbon', cursive;
       font-size: 18px;
       font-style: normal;
       font-weight: 400;
@@ -377,10 +383,10 @@
       line-height: 0.9;
     }
     .footer-links-title {
-      font-family: 'Inter', sans-serif;
-      font-size: 23px;
+      font-family: 'Bonbon', cursive;
+      font-size: 25px;
       font-style: italic;
-      font-weight: 400;
+      font-weight: 500;
       text-transform: uppercase;
       margin-bottom: 14px;
     }
@@ -435,6 +441,12 @@
     }
   </style>
 </head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KT9R4H8B"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <body>
 
   <header class="top-header">
@@ -445,12 +457,7 @@
     <div id="issues-carousel-track" class="issues-carousel-track">
       <!-- ISSUES_START -->
 
-      <div class="issue-slide" onclick="centerIssueSlide(this)">
-        <img src="issues/poster1.png" alt="poster1" class="issue-slide-img">
-      </div>
-      <div class="issue-slide is-cover is-active" onclick="centerIssueSlide(this)">
-        <img src="issues/main.png" alt="Issue Cover" class="issue-slide-img">
-      </div>
+
 
       <!-- ISSUES_END -->
     </div>
@@ -571,6 +578,8 @@
         slide.classList.toggle('is-active', slide === closestSlide);
       });
     }
+
+    let carouselDragged = false;
 
     let carouselDragged = false;
 
