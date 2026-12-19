@@ -16,8 +16,8 @@ const files = [
 // 1. CHOOSE WHICH FONTS TO SWAP
 // ==========================================
 // Title/Logo font (currently 'Danfo')
-const OLD_TITLE_FONT = 'Condinment';
-const NEW_TITLE_FONT = 'Caprasimo'; // Change to your new title font name
+const OLD_TITLE_FONT = 'Condiment';
+const NEW_TITLE_FONT = 'Condiment'; // Change to your new title font name
 
 // Body/Navigation font (currently 'Inter')
 const OLD_BODY_FONT = 'Beth Ellen';

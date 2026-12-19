@@ -10,8 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Condiment&family=Inter&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Bonbon&family=Condiment&family=Love+Ya+Like+A+Sister&display=swap" rel="stylesheet">
-  <style>
+<link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Bonbon&family=Condiment&family=Love+Ya+Like+A+Sister&display=swap" rel="stylesheet">  <style>
     @font-face { font-family: 'Condiment'; src: url('Lyzero DEMO.ttf'); }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -21,7 +20,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      background-color: #fffefe;
+      background-color: ##f2e9e4;
       color: #1f1b19;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -34,7 +33,7 @@
       border-bottom: 1.5px solid #1f1b19;
     }
     .header-title {
-      font-family: 'Condiment', serif;
+      font-family: 'Love Ya Like A Sister', cursive;
       font-size: 66px;
       font-weight: 400;
       line-height: 1;
@@ -49,7 +48,7 @@
     .issues-showcase {
       border-bottom: 1.5px solid #1f1b19;
       padding: 34px 0 30px 0;
-      background-color: #fffefe;
+      background-color: ##f2e9e4;
       text-align: center;
       overflow: hidden;
     }
@@ -88,7 +87,7 @@
       transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
       cursor: pointer;
       position: relative;
-      background-color: #fffefe;
+      background-color: ##f2e9e4;
       box-shadow: 0 8px 20px rgba(31, 27, 25, 0.14);
       overflow: hidden;
     }
@@ -210,13 +209,13 @@
       flex-direction: column;
       justify-content: flex-start;
       cursor: pointer;
-      background-color: #fffefe;
+      background-color: ##f2e9e4;
       overflow: hidden;
       grid-row: span 2;
       transition: background-color 0.15s ease;
     }
     .article-card:hover {
-      background-color: #fffefe;
+      background-color: ##f2e9e4;
     }
 
     .articles-grid > .article-card:nth-child(4n) {
@@ -263,7 +262,7 @@
     }
     .card-title {
       order: 4;
-      font-family: 'Condiment', serif;
+      font-family: 'Love Ya Like A Sister', cursive;
       font-size: 32px;
       font-weight: 400;
       line-height: 1.04;
@@ -298,7 +297,7 @@
       text-align: left;
     }
     .detail-title {
-      font-family: 'Condiment', serif;
+      font-family: 'Love Ya Like A Sister', cursive;
       font-size: 56px;
       font-weight: 400;
       text-transform: uppercase;
@@ -336,13 +335,13 @@
       padding: 60px 20px;
     }
     .empty-title {
-      font-family: 'Condiment', serif;
+      font-family: 'Love Ya Like A Sister', cursive;
       font-size: 42px;
       font-weight: 400;
       margin-bottom: 8px;
     }
     .empty-smiley {
-      font-family: 'Condiment', serif;
+      font-family:'Love Ya Like A Sister', cursive;
       font-size: 52px;
       font-weight: 400;
     }
@@ -352,7 +351,7 @@
       border-top: 1.5px solid #1f1b19;
       padding: 30px 40px 38px 40px;
       margin-top: auto;
-      background-color: #fffefe;
+      background-color: ##f2e9e4;
     }
     .footer-inner {
       max-width: 1180px;
@@ -372,13 +371,13 @@
       align-self: center;
     }
     .footer-logo-sub {
-      font-family: 'Condiment', serif;
+      font-family: 'Love Ya Like A Sister', cursive;
       font-size: 21px;
       line-height: 1;
       margin-bottom: -5px;
     }
     .footer-logo-main {
-      font-family: 'Condiment', serif;
+      font-family: 'Love Ya Like A Sister', cursive;
       font-size: 68px;
       line-height: 0.9;
     }
@@ -457,8 +456,16 @@
     <div id="issues-carousel-track" class="issues-carousel-track">
       <!-- ISSUES_START -->
 
-
-
+      <div class="issue-slide" onclick="centerIssueSlide(this)">
+        <div class="issue-placeholder">poster 1</div>
+      </div>
+      <div class="issue-slide is-cover is-active" onclick="centerIssueSlide(this)">
+        <div class="issue-placeholder">ISSUE 01 cover</div>
+      </div>
+      <div class="issue-slide" onclick="centerIssueSlide(this)">
+        <div class="issue-placeholder">poster 2</div>
+      </div>
+    
       <!-- ISSUES_END -->
     </div>
 
@@ -487,10 +494,10 @@
       <div id="articles-grid" class="articles-grid">
         <!-- ARTICLES_START -->
 
-        <article class="article-card card-2tile" data-category="art-photo" onclick="openArticle('Borsch', 'Art%5CPhoto', 'P%27udell', 'borsch.jpg', 'To%20support%20the%20author%2C%20please%20transfer%20the%20channel%20to%20Telegram%3Ahttps%3A%2F%2Ft.me%2Fpudelli.%3Cbr%3E%20I%27m%20a%20teenager%20from%20Ukraine.%20I%27m%20an%20aspiring%20creator%20who%20wants%20to%20share%20my%20ideas%20with%20the%20masses.%20This%20artwork%20is%20an%20interpretation%20of%20the%20work%20of%20Ukrainian%20director%20and%20streamer%20Kirill%20Ami.%20It%27s%20his%20first%20attempt%20at%20reaching%20the%20masses.%20%3Cbr%3EI%27ll%20be%20hosting%20streams%20on%20topics%20including%20psychology%2C%20art%2C%20neuroscience%2C%20and%20philosophy.%20%3Cbr%3EMy%20signature%20is%20%22diff%2C%22%20short%20for%20%22different.%22%20For%20me%2C%20this%20carries%20a%20symbolic%20meaning%20about%20how%20different%20we%20all%20are.')">
+        <article class="article-card card-2tile" data-category="art-photo" onclick="openArticle('Borsch', 'Art%2FPhoto', 'P%27udell', 'borsch.jpg', 'To%20support%20the%20author%2C%20please%20transfer%20the%20channel%20to%20Telegram%3Ahttps%3A%2F%2Ft.me%2Fpudelli.%3Cbr%3E%20I%27m%20a%20teenager%20from%20Ukraine.%20I%27m%20an%20aspiring%20creator%20who%20wants%20to%20share%20my%20ideas%20with%20the%20masses.%20This%20artwork%20is%20an%20interpretation%20of%20the%20work%20of%20Ukrainian%20director%20and%20streamer%20Kirill%20Ami.%20It%27s%20his%20first%20attempt%20at%20reaching%20the%20masses.%20%3Cbr%3EI%27ll%20be%20hosting%20streams%20on%20topics%20including%20psychology%2C%20art%2C%20neuroscience%2C%20and%20philosophy.%20%3Cbr%3EMy%20signature%20is%20%22diff%2C%22%20short%20for%20%22different.%22%20For%20me%2C%20this%20carries%20a%20symbolic%20meaning%20about%20how%20different%20we%20all%20are.')">
           <img src="borsch.jpg" alt="Borsch" class="card-image">
           <div class="card-text">
-            <div class="card-category">Art\Photo</div>
+            <div class="card-category">Art/Photo</div>
             <div class="card-author">P'udell</div>
             <h2 class="card-title">Borsch</h2>
             <p class="card-snippet">To support the author, please transfer the channel to T....................</p>
@@ -498,10 +505,10 @@
           
         </article>
         
-        <article class="article-card card-2tile" data-category="art-photo" onclick="openArticle('The%20suddenness%20of%20Time', 'Art%5CPhoto', 'P%27udell', 'Time.png', 'To%20support%20the%20author%2C%20please%20transfer%20the%20channel%20to%20Telegram%3A%20https%3A%2F%2Ft.me%2Fpudelli.%3Cbr%3EI%27m%20a%20teenager%20from%20Ukraine.%20I%27m%20an%20aspiring%20creator%20who%20wants%20to%20share%20my%20ideas%20with%20the%20masses.%20%3Cbr%3EThis%20painting%20depicts%20a%20classic%20Slavic%20grandmother%20in%20a%20signature%20red%20beret.%20This%20painting%20embodies%20the%20problem%20of%20rapid%2C%20premature%20old%20age%20for%20many%20people%20and%20the%20general%20fear%20of%20aging.%20Although%20in%20this%20fear%2C%20one%20can%20find%20beauty.')">
+        <article class="article-card card-2tile" data-category="art-sphoto" onclick="openArticle('The%20suddenness%20of%20Time', 'Art%2FsPhoto', 'P%27udell', 'Time.png', 'To%20support%20the%20author%2C%20please%20transfer%20the%20channel%20to%20Telegram%3A%20https%3A%2F%2Ft.me%2Fpudelli.%3Cbr%3EI%27m%20a%20teenager%20from%20Ukraine.%20I%27m%20an%20aspiring%20creator%20who%20wants%20to%20share%20my%20ideas%20with%20the%20masses.%20%3Cbr%3EThis%20painting%20depicts%20a%20classic%20Slavic%20grandmother%20in%20a%20signature%20red%20beret.%20This%20painting%20embodies%20the%20problem%20of%20rapid%2C%20premature%20old%20age%20for%20many%20people%20and%20the%20general%20fear%20of%20aging.%20Although%20in%20this%20fear%2C%20one%20can%20find%20beauty.')">
           
           <div class="card-text">
-            <div class="card-category">Art\Photo</div>
+            <div class="card-category">Art/sPhoto</div>
             <div class="card-author">P'udell</div>
             <h2 class="card-title">The suddenness of Time</h2>
             <p class="card-snippet">To support the author, please transfer the channel to T....................</p>

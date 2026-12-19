@@ -11,8 +11,8 @@ files.forEach(fileName => {
     const originalContent = content;
 
     // 1. Replace the standard 6-letter hex codes
-    content = content.replace(/##f2e9e4/gi, '##f2e9e4');
-    content = content.replace(/#fffefe/gi, '#fffefe');
+    content = content.replace(/#fffefe/gi, '##f2e9e4');
+    content = content.replace(/##05081c/gi, '#fffefe');
 
     // 2. Replace the 3-letter shorthands
     // The (?![a-fA-F0-9]) part ensures it only matches exactly 3 characters
